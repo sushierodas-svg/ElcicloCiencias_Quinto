@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ciclo de Vida de la Rana</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Baloo+2:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --naranja: #db6015;
+    --amarillo: #f7be00;
+    --azul: #244b5a;
+    --verde: #3a8c4e;
+    --verde-claro: #6ec97f;
+    --agua: #7dcee8;
+    --blanco: #fffdf5;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--azul);
+    min-height: 100vh;
+    padding: 20px;
+    background-image:
+      radial-gradient(circle at 10% 20%, rgba(61,140,78,0.15) 0%, transparent 50%),
+      radial-gradient(circle at 90% 80%, rgba(125,206,232,0.15) 0%, transparent 50%);
+  }
+
+  .contenedor {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  /* ENCABEZADO */
+  .encabezado {
+    text-align: center;
+    margin-bottom: 30px;
+    animation: bajarEntrada 0.6s ease forwards;
+  }
+
+  .etiqueta-top {
+    display: inline-block;
+    background: var(--amarillo);
+    color: var(--azul);
+    font-weight: 900;
+    font-size: 0.85rem;
+    padding: 5px 18px;
+    border-radius: 30px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font-family: 'Baloo 2', cursive;
+    color: var(--blanco);
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    line-height: 1.1;
+    text-shadow: 3px 3px 0px rgba(0,0,0,0.2);
+  }
+
+  h1 span { color: var(--amarillo); }
+
+  .subtitulo {
+    color: var(--agua);
+    font-size: 1rem;
+    margin-top: 8px;
+  }
+
+  /* TARJETA PRINCIPAL */
+  .tarjeta-principal {
+    background: var(--blanco);
+    border-radius: 24px;
+    padding: 30px 25px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tarjeta-principal::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, var(--naranja), var(--amarillo), var(--verde-claro), var(--agua));
+  }
+
+  /* CICLO */
+  .ciclo-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto 30px;
+  }
+
+  .ciclo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    position: relative;
+  }
+
+  /* Flecha central */
+  .flecha-centro {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90px; height: 90px;
+    background: var(--azul);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    box-shadow: 0 4px 20px rgba(36,75,90,0.35);
+    z-index: 10;
+    animation: girar 8s linear infinite;
+  }
+
+  @keyframes girar {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+
+  /* ETAPAS */
+  .etapa {
+    background: white;
+    border-radius: 18px;
+    padding: 18px 14px;
+    text-align: center;
+    border: 3px solid transparent;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    position: relative;
+    animation: aparecer 0.5s ease forwards;
+    opacity: 0;
+  }
+
+  .etapa:nth-child(1) { animation-delay: 0.2s; border-color: var(--naranja); background: #fff8f4; }
+  .etapa:nth-child(2) { animation-delay: 0.4s; border-color: var(--amarillo); background: #fffdf0; }
+  .etapa:nth-child(3) { animation-delay: 0.6s; border-color: var(--verde); background: #f4fbf6; }
+  .etapa:nth-child(4) { animation-delay: 0.8s; border-color: var(--agua); background: #f1fafd; }
+
+  .etapa:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  }
+
+  .etapa.activa { transform: translateY(-5px) scale(1.03); }
+
+  @keyframes aparecer {
+    from { opacity: 0; transform: scale(0.85); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .num-etapa {
+    display: inline-block;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    color: white;
+    font-weight: 900;
+    font-size: 0.9rem;
+    line-height: 28px;
+    margin-bottom: 8px;
+  }
+
+  .etapa:nth-child(1) .num-etapa { background: var(--naranja); }
+  .etapa:nth-child(2) .num-etapa { background: #c9a000; }
+  .etapa:nth-child(3) .num-etapa { background: var(--verde); }
+  .etapa:nth-child(4) .num-etapa { background: #3a9abc; }
+
+  .emoji-etapa {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 8px;
+    transition: transform 0.3s;
+    animation: flotar 3s ease-in-out infinite;
+  }
+
+  .etapa:nth-child(2) .emoji-etapa { animation-delay: 0.7s; }
+  .etapa:nth-child(3) .emoji-etapa { animation-delay: 1.4s; }
+  .etapa:nth-child(4) .emoji-etapa { animation-delay: 2.1s; }
+
+  @keyframes flotar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  .nombre-etapa {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--azul);
+    margin-bottom: 6px;
+  }
+
+  .desc-etapa {
+    font-size: 0.8rem;
+    color: #555;
+    line-height: 1.4;
+  }
+
+  /* FLECHAS ENTRE ETAPAS */
+  .flechas-svg {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  /* PANEL DE DETALLE */
+  .panel-detalle {
+    background: var(--azul);
+    border-radius: 16px;
+    padding: 20px;
+    color: white;
+    margin-bottom: 25px;
+    min-height: 80px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    transition: all 0.3s ease;
+  }
+
+  .panel-detalle .icono { font-size: 2.5rem; flex-shrink: 0; }
+  .panel-detalle h3 {
+    font-family: 'Baloo 2', cursive;
+    color: var(--amarillo);
+    margin-bottom: 4px;
+  }
+  .panel-detalle p { font-size: 0.9rem; color: #d0e8f0; line-height: 1.5; }
+
+  /* DATOS CURIOSOS */
+  .dato-curioso {
+    background: linear-gradient(135deg, var(--naranja), #e8842a);
+    border-radius: 14px;
+    padding: 16px 20px;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .dato-curioso .bombilla { font-size: 2rem; }
+  .dato-curioso strong { display: block; font-size: 0.75rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 3px; opacity: 0.85; }
+  .dato-curioso p { font-size: 0.88rem; line-height: 1.4; }
+
+  /* SECCIÓN ¡TU TURNO! */
+  .tu-turno {
+    background: linear-gradient(135deg, var(--verde), #2d7040);
+    border-radius: 16px;
+    padding: 20px;
+    color: white;
+    text-align: center;
+  }
+  .tu-turno h2 {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.3rem;
+    margin-bottom: 8px;
+  }
+  .tu-turno p { font-size: 0.88rem; opacity: 0.9; line-height: 1.5; }
+  .opciones-ser {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 14px;
+  }
+  .opcion-ser {
+    background: rgba(255,255,255,0.2);
+    border: 2px solid rgba(255,255,255,0.4);
+    border-radius: 30px;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .opcion-ser:hover {
+    background: white;
+    color: var(--verde);
+    transform: scale(1.05);
+  }
+
+  /* PIE */
+  .pie {
+    text-align: center;
+    margin-top: 20px;
+    color: rgba(255,255,255,0.5);
+    font-size: 0.8rem;
+  }
+
+  @keyframes bajarEntrada {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 480px) {
+    .ciclo-grid { gap: 10px; }
+    .etapa { padding: 14px 10px; }
+    .emoji-etapa { font-size: 2.2rem; }
+    .nombre-etapa { font-size: 0.88rem; }
+    .desc-etapa { font-size: 0.72rem; }
+    .flecha-centro { width: 68px; height: 68px; font-size: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+<div class="contenedor">
+
+  <!-- ENCABEZADO -->
+  <div class="encabezado">
+    <div class="etiqueta-top">🔬 Ciencias Naturales · 4.° Grado</div>
+    <h1>El ciclo de vida de<br><span>la rana 🐸</span></h1>
+    <p class="subtitulo">Toca cada etapa para aprender más</p>
+  </div>
+
+  <!-- TARJETA PRINCIPAL -->
+  <div class="tarjeta-principal">
+
+    <!-- CICLO -->
+    <div class="ciclo-wrapper">
+      <div class="ciclo-grid" id="cicloGrid">
+
+        <!-- Etapa 1 -->
+        <div class="etapa" onclick="mostrarDetalle(0)">
+          <div class="num-etapa">1</div>
+          <span class="emoji-etapa">🥚</span>
+          <div class="nombre-etapa">Huevo</div>
+          <div class="desc-etapa">La rana pone sus huevos en el agua.</div>
+        </div>
+
+        <!-- Etapa 2 -->
+        <div class="etapa" onclick="mostrarDetalle(1)">
+          <div class="num-etapa">2</div>
+          <span class="emoji-etapa">🦎</span>
+          <div class="nombre-etapa">Renacuajo</div>
+          <div class="desc-etapa">Sale del huevo y vive en el agua.</div>
+        </div>
+
+        <!-- Etapa 3 -->
+        <div class="etapa" onclick="mostrarDetalle(2)">
+          <div class="num-etapa">3</div>
+          <span class="emoji-etapa">🐸</span>
+          <div class="nombre-etapa">Rana joven</div>
+          <div class="desc-etapa">Le crecen las patas y sale del agua.</div>
+        </div>
+
+        <!-- Etapa 4 -->
+        <div class="etapa" onclick="mostrarDetalle(3)">
+          <div class="num-etapa">4</div>
+          <span class="emoji-etapa">🐸</span>
+          <div class="nombre-etapa">Rana adulta</div>
+          <div class="desc-etapa">Ya es grande y pone nuevos huevos.</div>
+        </div>
+
+        <!-- Centro giratorio -->
+        <div class="flecha-centro">🔄</div>
+
+      </div>
+    </div><!-- fin ciclo-wrapper -->
+
+    <!-- PANEL DETALLE -->
+    <div class="panel-detalle" id="panelDetalle">
+      <div class="icono">👆</div>
+      <div>
+        <h3>¡Toca una etapa!</h3>
+        <p>Haz clic en cualquier etapa del ciclo para ver más información sobre ella.</p>
+      </div>
+    </div>
+
+    <!-- DATO CURIOSO -->
+    <div class="dato-curioso">
+      <div class="bombilla">💡</div>
+      <div>
+        <strong>¿Sabías que...?</strong>
+        <p>Una sola rana puede poner entre <strong>1,000 y 20,000 huevos</strong> de una vez. ¡Solo algunos sobreviven para convertirse en ranas adultas!</p>
+      </div>
+    </div>
+
+    <!-- TU TURNO -->
+    <div class="tu-turno">
+      <h2>🎨 ¡Ahora te toca a ti!</h2>
+      <p>Elige un ser vivo y crea tu propio organizador gráfico. Puedes hacerlo en Canva, PowerPoint o dibujarlo a mano.</p>
+      <div class="opciones-ser">
+        <div class="opcion-ser">🦋 Mariposa</div>
+        <div class="opcion-ser">🐝 Abeja</div>
+        <div class="opcion-ser">🌱 Planta</div>
+        <div class="opcion-ser">🐔 Gallina</div>
+        <div class="opcion-ser">🐟 Pez</div>
+        <div class="opcion-ser">🌻 Girasol</div>
+      </div>
+    </div>
+
+  </div><!-- fin tarjeta-principal -->
+
+  <div class="pie">Ejemplo educativo · Colegio Escolaris · Ciencias Naturales 4.° grado</div>
+
+</div><!-- fin contenedor -->
+
+<script>
+  const detalles = [
+    {
+      icono: "🥚",
+      titulo: "Etapa 1: El huevo",
+      texto: "La rana hembra pone cientos de huevos pequeños en el agua. Estos huevos tienen una capa de gelatina que los protege. Después de unos días, comienzan a cambiar por dentro."
+    },
+    {
+      icono: "🦎",
+      titulo: "Etapa 2: El renacuajo",
+      texto: "Del huevo sale un renacuajo. Tiene cola y branquias para respirar bajo el agua, como un pez. Come algas y plantas pequeñas. Esta etapa dura varias semanas."
+    },
+    {
+      icono: "🐸",
+      titulo: "Etapa 3: La rana joven",
+      texto: "Poco a poco le crecen patas traseras y delanteras. La cola desaparece y desarrolla pulmones para respirar aire. Ya puede vivir en el agua y en la tierra."
+    },
+    {
+      icono: "🐸",
+      titulo: "Etapa 4: La rana adulta",
+      texto: "La rana ya está completamente desarrollada. Puede saltar, nadar y cazar insectos con su lengua. Cuando sea el momento, pondrá nuevos huevos y el ciclo comenzará de nuevo."
+    }
+  ];
+
+  function mostrarDetalle(idx) {
+    const panel = document.getElementById('panelDetalle');
+    const d = detalles[idx];
+    panel.innerHTML = `
+      <div class="icono">${d.icono}</div>
+      <div>
+        <h3>${d.titulo}</h3>
+        <p>${d.texto}</p>
+      </div>
+    `;
+    // resaltar etapa activa
+    document.querySelectorAll('.etapa').forEach((e, i) => {
+      e.classList.toggle('activa', i === idx);
+    });
+  }
+</script>
+</body>
+</html>
